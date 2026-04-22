@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q'ricuras — Sabor Colombiano en Panamá</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --amarillo: #F5C518;
+      --rojo: #C0392B;
+      --verde: #1E8449;
+      --crema: #FDF6E3;
+      --cafe: #5D3A1A;
+      --naranja: #E67E22;
+      --texto: #2C1810;
+      --blanco: #FFFDF7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(93, 58, 26, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 3rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--amarillo);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--blanco); font-style: italic; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--crema);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+
+    /* ===== HERO ===== */
+    #inicio {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(192,57,43,0.82) 0%, rgba(93,58,26,0.90) 55%, rgba(30,132,73,0.80) 100%),
+        url('https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,197,24,0.04) 40px,
+        rgba(245,197,24,0.04) 80px
+      );
+    }
+
+    .hero-bandera {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.8rem;
+      animation: fadeDown 1s ease;
+    }
+    .bandera-franja {
+      width: 50px;
+      height: 8px;
+      border-radius: 4px;
+    }
+    .f1 { background: var(--amarillo); width: 80px; }
+    .f2 { background: var(--rojo); }
+    .f3 { background: var(--verde); }
+
+    .hero-tag {
+      background: var(--amarillo);
+      color: var(--cafe);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--blanco);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      animation: fadeDown 1s ease 0.4s both;
+    }
+
+    .hero-title .cursiva {
+      color: var(--amarillo);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,253,247,0.88);
+      max-width: 580px;
+      line-height: 1.7;
+      margin: 1.2rem auto 2.5rem;
+      animation: fadeDown 1s ease 0.6s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeDown 1s ease 0.8s both;
+    }
+
+    .btn {
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--amarillo);
+      color: var(--cafe);
+      border: 2px solid var(--amarillo);
+      box-shadow: 0 4px 20px rgba(245,197,24,0.4);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--amarillo);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--blanco);
+      border: 2px solid rgba(255,253,247,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,253,247,0.1);
+      border-color: var(--blanco);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      color: rgba(255,253,247,0.6);
+      font-size: 1.8rem;
+    }
+
+    /* ===== SECCIONES GENERALES ===== */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--cafe);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em { color: var(--rojo); font-style: italic; }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--amarillo), var(--rojo));
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ===== QUIÉNES SOMOS ===== */
+    #quienes {
+      background: var(--blanco);
+    }
+
+    .quienes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .quienes-img-wrap {
+      position: relative;
+    }
+
+    .quienes-img-wrap img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      height: 420px;
+      box-shadow: 12px 12px 0 var(--amarillo);
+    }
+
+    .quienes-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--rojo);
+      color: var(--blanco);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(192,57,43,0.4);
+    }
+    .quienes-badge .num { font-size: 2rem; line-height: 1; }
+    .quienes-badge .txt { font-size: 0.65rem; font-family: 'Nunito', sans-serif; letter-spacing: 1px; }
+
+    .quienes-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #4a3728;
+      margin-bottom: 1.1rem;
+    }
+
+    .valores {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .valor-chip {
+      background: var(--crema);
+      border: 2px solid var(--amarillo);
+      color: var(--cafe);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* ===== HISTORIA ===== */
+    #historia {
+      background: linear-gradient(135deg, var(--cafe) 0%, #3D2008 100%);
+      color: var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #historia::before {
+      content: '🇨🇴';
+      position: absolute;
+      font-size: 18rem;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    #historia .section-title { color: var(--amarillo); }
+    #historia .section-label { color: rgba(245,197,24,0.7); }
+    #historia .divider { background: linear-gradient(90deg, var(--amarillo), var(--naranja)); }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 2rem;
+      max-width: 700px;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 50px;
+    }
+
+    .tl-dot {
+      width: 18px;
+      height: 18px;
+      background: var(--amarillo);
+      border-radius: 50%;
+      border: 3px solid var(--cafe);
+      box-shadow: 0 0 0 3px var(--amarillo);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .tl-line {
+      width: 3px;
+      flex: 1;
+      min-height: 40px;
+      background: linear-gradient(to bottom, var(--amarillo), rgba(245,197,24,0.2));
+      margin-top: 4px;
+    }
+
+    .tl-item:last-child .tl-line { display: none; }
+
+    .tl-content {
+      padding-bottom: 2.5rem;
+    }
+
+    .tl-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--naranja);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--amarillo);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-desc {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: rgba(253,246,227,0.85);
+    }
+
+    /* ===== MENÚ ===== */
+    #menu {
+      background: var(--crema);
+    }
+
+    .menu-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+    .menu-intro .divider { margin: 0 auto 2rem; }
+
+    .menu-categorias {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .cat-btn {
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      border: 2px solid var(--cafe);
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--cafe);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--cafe);
+      color: var(--crema);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .plato-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(93,58,26,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .plato-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 35px rgba(93,58,26,0.18);
+    }
+
+    .plato-img {
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .plato-body {
+      padding: 1.2rem 1.4rem;
+    }
+
+    .plato-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 0.3rem;
+    }
+
+    .plato-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cafe);
+      margin-bottom: 0.5rem;
+    }
+
+    .plato-desc {
+      font-size: 0.88rem;
+      color: #7a5c44;
+      line-height: 1.6;
+    }
+
+    .plato-emoji {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== CONTACTO ===== */
+    #contacto {
+      background: var(--blanco);
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contacto-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cafe);
+      margin-bottom: 1.5rem;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .c-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--amarillo);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .c-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--rojo);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.2rem;
+    }
+
+    .c-value {
+      font-size: 1rem;
+      color: var(--texto);
+      font-weight: 500;
+    }
+
+    .redes {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .red-btn {
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      border: 2px solid var(--cafe);
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--cafe);
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .red-btn:hover {
+      background: var(--cafe);
+      color: var(--crema);
+    }
+
+    /* FORMULARIO */
+    .form-card {
+      background: var(--crema);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 2px solid rgba(245,197,24,0.3);
+    }
+
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cafe);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--cafe);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid rgba(93,58,26,0.2);
+      border-radius: 10px;
+      background: var(--blanco);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--texto);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--amarillo);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--rojo);
+      color: var(--blanco);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+    .btn-enviar:hover {
+      background: var(--cafe);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(192,57,43,0.3);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(30,132,73,0.1);
+      border: 2px solid var(--verde);
+      border-radius: 12px;
+      color: var(--verde);
+      font-weight: 700;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--cafe);
+      color: rgba(253,246,227,0.8);
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--amarillo);
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      opacity: 0.7;
+    }
+
+    .footer-bandera {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .fb { height: 6px; width: 40px; border-radius: 3px; }
+    .fb1 { background: var(--amarillo); width: 60px; }
+    .fb2 { background: var(--rojo); }
+    .fb3 { background: var(--verde); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* ===== ANIMACIONES ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.5rem; }
+      .nav-links { display: none; }
+      .quienes-grid, .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .quienes-img-wrap img { height: 280px; }
+      .quienes-badge { width: 85px; height: 85px; right: -0.5rem; bottom: -1rem; }
+      .quienes-badge .num { font-size: 1.5rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">Q'<span>ricuras</span></div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#quienes">Nosotros</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#contacto">Contáctenos</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-bandera">
+      <div class="bandera-franja f1"></div>
+      <div class="bandera-franja f2"></div>
+      <div class="bandera-franja f3"></div>
+    </div>
+    <div class="hero-tag">🇨🇴 Sabor colombiano en Panamá</div>
+    <h1 class="hero-title">
+      <span class="cursiva">Q'ricuras</span><br>Colombianas
+    </h1>
+    <p class="hero-sub">
+      Llevamos el auténtico sabor de Colombia a tu mesa en Panamá.<br>
+      Comida hecha con amor, tradición y el alma de nuestra tierra.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Ver nuestro menú</a>
+      <a href="#contacto" class="btn btn-outline">Contáctenos</a>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="quienes">
+    <div class="container">
+      <div class="quienes-grid">
+        <div class="quienes-img-wrap fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1516685018646-549198525c1b?w=800&q=80"
+            alt="Familia cocinando comida colombiana"
+          />
+          <div class="quienes-badge">
+            <span class="num">100%</span>
+            <span class="txt">SABOR AUTÉNTICO</span>
+          </div>
+        </div>
+        <div class="quienes-text fade-in">
+          <p class="section-label">¿Quiénes somos?</p>
+          <h2 class="section-title">Una familia colombiana <em>con sabor</em></h2>
+          <div class="divider"></div>
+          <p>
+            Somos <strong>Q'ricuras Colombianas</strong>, un negocio familiar nacido del amor por la cocina de nuestra tierra. Somos una familia colombiana radicada en Panamá que decidió compartir los sabores de nuestra cultura con todos los que quieran conocerla.
+          </p>
+          <p>
+            Cada plato que preparamos lleva el cariño de nuestras abuelas, la tradición de generaciones y el orgullo de ser colombianos. Usamos recetas auténticas, ingredientes frescos y mucho amor en cada preparación.
+          </p>
+          <p>
+            Nuestro sueño es que cada persona que pruebe nuestra comida sienta que visitó Colombia, aunque sea por un momento.
+          </p>
+          <div class="valores">
+            <span class="valor-chip">🤝 Familia</span>
+            <span class="valor-chip">🍽️ Tradición</span>
+            <span class="valor-chip">❤️ Amor</span>
+            <span class="valor-chip">🌿 Frescura</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIA -->
+  <section id="historia">
+    <div class="container">
+      <div class="fade-in">
+        <p class="section-label">Nuestra historia</p>
+        <h2 class="section-title">De Colombia a Panamá,<br>con el corazón en cada plato</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item fade-in">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-year">El comienzo</div>
+            <div class="tl-title">🏠 Todo comenzó en casa</div>
+            <p class="tl-desc">
+              Como toda gran historia colombiana, la nuestra empezó en una cocina familiar. Las recetas que mamá y la abuela preparaban para reunir a la familia se convirtieron en el corazón de lo que hoy es Q'ricuras. Bandeja paisa, arepas, sancocho... sabores que nunca olvidamos.
+            </p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-year">La aventura</div>
+            <div class="tl-title">✈️ Llegamos a Panamá</div>
+            <p class="tl-desc">
+              Cuando llegamos a tierras panameñas, nos dimos cuenta de que la comida colombiana era poco conocida aquí. Muchos tenían curiosidad pero no tenían dónde probarla. Eso nos inspiró a dar el gran paso: compartir nuestra gastronomía con orgullo y con amor.
+            </p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-year">El nacimiento</div>
+            <div class="tl-title">🌟 Nació Q'ricuras</div>
+            <p class="tl-desc">
+              Con mucho esfuerzo, ilusión y las recetas de siempre, abrimos Q'ricuras Colombianas. El nombre lo dice todo: ¡qué ricuras! Porque eso es lo que ofrecemos: platos deliciosos que hablan de nuestra cultura, identidad y alegría.
+            </p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-year">Hoy</div>
+            <div class="tl-title">🚀 Creciendo juntos</div>
+            <p class="tl-desc">
+              Hoy somos un negocio que poco a poco se va dando a conocer en Panamá. Atendemos pedidos con todo el amor del mundo, siempre fieles a nuestras raíces. ¡Y esto apenas empieza! Gracias por confiar en nosotros y darnos la oportunidad de llevar Colombia a tu mesa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-intro fade-in">
+        <p class="section-label">Nuestros platos</p>
+        <h2 class="section-title">Comida colombiana <em>auténtica</em></h2>
+        <div class="divider"></div>
+        <p style="color:#7a5c44; font-size:1rem; line-height:1.7;">
+          Preparados con recetas tradicionales y productos frescos. Cada bocado es un viaje directo a Colombia.
+        </p>
+      </div>
+      <div class="menu-categorias fade-in">
+        <button class="cat-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="cat-btn" onclick="filtrar('platos', this)">Platos Fuertes</button>
+        <button class="cat-btn" onclick="filtrar('sopas', this)">Sopas</button>
+        <button class="cat-btn" onclick="filtrar('snacks', this)">Snacks y Antojitos</button>
+        <button class="cat-btn" onclick="filtrar('bebidas', this)">Bebidas</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+
+        <div class="plato-card fade-in" data-cat="platos">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=600&q=80" alt="Bandeja Paisa" />
+          <div class="plato-body">
+            <div class="plato-cat">Plato Fuerte</div>
+            <div class="plato-nombre">Bandeja Paisa</div>
+            <p class="plato-desc">El rey de la cocina colombiana. Frijoles, chicharrón, carne molida, chorizo, morcilla, huevo frito, arroz, arepa y aguacate.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="platos">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1604882737280-dc5e53af8b57?w=600&q=80" alt="Ajiaco" />
+          <div class="plato-body">
+            <div class="plato-cat">Plato Fuerte</div>
+            <div class="plato-nombre">Ajiaco Bogotano</div>
+            <p class="plato-desc">La sopa más famosa de Bogotá. Pollo, tres tipos de papa, guascas y mazorca. Se sirve con crema, alcaparras y aguacate.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="sopas">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1613844237701-8f3664fc2eff?w=600&q=80" alt="Sancocho" />
+          <div class="plato-body">
+            <div class="plato-cat">Sopa</div>
+            <div class="plato-nombre">Sancocho de Pollo</div>
+            <p class="plato-desc">Sopa espesa y reconfortante con pollo, yuca, papa, plátano verde, mazorca y cilantro. La abrazo en plato de nuestra cultura.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="snacks">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1566843972142-a7fcb70de55a?w=600&q=80" alt="Arepas" />
+          <div class="plato-body">
+            <div class="plato-cat">Snack</div>
+            <div class="plato-nombre">Arepas con Hogao</div>
+            <p class="plato-desc">Arepas de maíz recién hechas acompañadas de hogao (tomate y cebolla sofritos). Sencillas, deliciosas e irresistibles.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="snacks">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Empanadas" />
+          <div class="plato-body">
+            <div class="plato-cat">Antojito</div>
+            <div class="plato-nombre">Empanadas Colombianas</div>
+            <p class="plato-desc">Crocantes por fuera, jugosas por dentro. Rellenas de papa con carne y acompañadas con ají colombiano para picar.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="platos">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1578020190125-f4f7c18bc9cb?w=600&q=80" alt="Arroz con pollo" />
+          <div class="plato-body">
+            <div class="plato-cat">Plato Fuerte</div>
+            <div class="plato-nombre">Arroz con Pollo</div>
+            <p class="plato-desc">Arroz amarillo con pollo desmenuzado, vegetales y hierbas. Un clásico colombiano que enamora desde la primera cucharada.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="snacks">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Buñuelos" />
+          <div class="plato-body">
+            <div class="plato-cat">Antojito / Postre</div>
+            <div class="plato-nombre">Buñuelos</div>
+            <p class="plato-desc">Esponjosos, dorados y llenos de queso. Un bocado que no falta en ninguna celebración colombiana. ¡Imposible comer solo uno!</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="bebidas">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80" alt="Jugo de lulo" />
+          <div class="plato-body">
+            <div class="plato-cat">Bebida</div>
+            <div class="plato-nombre">Jugo de Lulo</div>
+            <p class="plato-desc">La fruta colombiana por excelencia. Refrescante, ácida y única. Una bebida que no encontrarás fácilmente fuera de Colombia.</p>
+          </div>
+        </div>
+
+        <div class="plato-card fade-in" data-cat="sopas">
+          <img class="plato-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Mondongo" />
+          <div class="plato-body">
+            <div class="plato-cat">Sopa</div>
+            <div class="plato-nombre">Mondongo Colombiano</div>
+            <p class="plato-desc">Sopa tradicional de menudo con vegetales, hierbas y especias. Un plato de fuerza que reconforta el alma. Solo para valientes.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contacto-grid">
+        <div class="fade-in">
+          <p class="section-label">Contáctenos</p>
+          <h2 class="section-title">¿Listo para <em>pedir?</em></h2>
+          <div class="divider"></div>
+          <div class="contacto-info">
+            <h3>📍 Encuéntranos en Panamá</h3>
+            <div class="contacto-item">
+              <div class="c-icon">📱</div>
+              <div>
+                <div class="c-label">WhatsApp / Teléfono</div>
+                <div class="c-value">+507 6000-0000</div>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="c-icon">📧</div>
+              <div>
+                <div class="c-label">Correo electrónico</div>
+                <div class="c-value">qricuras@gmail.com</div>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="c-icon">📍</div>
+              <div>
+                <div class="c-label">Ubicación</div>
+                <div class="c-value">Ciudad de Panamá, Panamá<br><span style="font-size:0.85rem;color:#999">Delivery disponible — Consultar zonas</span></div>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="c-icon">🕐</div>
+              <div>
+                <div class="c-label">Horario de atención</div>
+                <div class="c-value">Lunes a Sábado: 10am – 8pm<br>Domingos: 11am – 6pm</div>
+              </div>
+            </div>
+            <div class="redes">
+              <a href="#" class="red-btn">📘 Facebook</a>
+              <a href="#" class="red-btn">📸 Instagram</a>
+              <a href="#" class="red-btn">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div class="form-card fade-in">
+          <h3>Envíanos un mensaje 💬</h3>
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" id="nombre" placeholder="Ej. María García" />
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" placeholder="+507 ..." />
+          </div>
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select id="tipo">
+              <option value="">Selecciona una opción</option>
+              <option>🍽️ Hacer un pedido</option>
+              <option>📅 Catering para evento</option>
+              <option>❓ Información general</option>
+              <option>💬 Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tu mensaje</label>
+            <textarea id="mensaje" placeholder="Cuéntanos qué deseas pedir o en qué podemos ayudarte..."></textarea>
+          </div>
+          <button class="btn-enviar" onclick="enviarMensaje()">Enviar mensaje 🇨🇴</button>
+          <div class="form-success" id="formSuccess">
+            ✅ ¡Mensaje recibido! Te contactaremos pronto. ¡Gracias por preferir Q'ricuras!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Q'ricuras</div>
+    <p class="footer-tagline">Sabor colombiano con amor — Desde Colombia para Panamá 🇨🇴❤️🇵🇦</p>
+    <div class="footer-bandera">
+      <div class="fb fb1"></div>
+      <div class="fb fb2"></div>
+      <div class="fb fb3"></div>
+    </div>
+    <p class="footer-copy">© 2024 Q'ricuras Colombianas · Todos los derechos reservados · Ciudad de Panamá</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ===== SCROLL ANIMATIONS =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== FILTRO DE MENÚ =====
+    function filtrar(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.plato-card').forEach(card => {
+        if (cat === 'todos' || card.dataset.cat === cat) {
+          card.style.display = 'block';
+          card.style.animation = 'none';
+          setTimeout(() => {
+            card.style.animation = '';
+            card.style.opacity = '1';
+            card.style.transform = 'none';
+          }, 10);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ===== FORMULARIO =====
+    function enviarMensaje() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !telefono || !tipo || !mensaje) {
+        alert('Por favor completa todos los campos antes de enviar. 😊');
+        return;
+      }
+
+      // Simular envío
+      document.getElementById('formSuccess').style.display = 'block';
+      document.getElementById('nombre').value = '';
+      document.getElementById('telefono').value = '';
+      document.getElementById('tipo').value = '';
+      document.getElementById('mensaje').value = '';
+
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'none';
+      }, 6000);
+    }
+
+    // ===== NAVBAR SCROLL EFFECT =====
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 80) {
+        nav.style.padding = '0.6rem 3rem';
+      } else {
+        nav.style.padding = '0.9rem 3rem';
+      }
+    });
+  </script>
+
+</body>
+</html>
